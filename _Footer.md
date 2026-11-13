@@ -1,0 +1,1 @@
+SubjectsPlus · GNU GPL v2 or later · [Repository](https://github.com/abidfakhrealam/SubjectsPlus) · [Releases](https://github.com/abidfakhrealam/SubjectsPlus/releases) · [Report a security problem](https://github.com/abidfakhrealam/SubjectsPlus/security/advisories/new)
