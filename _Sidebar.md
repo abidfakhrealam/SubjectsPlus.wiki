@@ -1,5 +1,5 @@
 ### Documentation
 * [[Home]]
 * [[System Requirements & Prerequisites]]
-* [[Installation Guide]]
+* [[Installation]]
 * [[Upgrading to v4.7.1]]
