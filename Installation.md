@@ -31,23 +31,34 @@ chmod -R 775 assets/cache assets/users assets/records assets/images
  
 SubjectsPlus must not let browsers download its source code, configuration, or restricted files. The release includes sample configurations for both web servers, and the installer's requirement check (along with **Admin → System Health**) tests that restrictions are active.
  
+### PHP-FPM
+ 
+Both sample configurations use PHP-FPM. Install the distribution's default PHP version and start it:
+ 
+```sh
+apt install php-fpm php-cli php-mysql php-mbstring php-xml php-curl php-gd php-zip php-intl
+PHPV=$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')   # e.g. 8.3; used below
+systemctl enable --now php$PHPV-fpm
+ls /run/php/   # should show php-fpm.sock
+```
+ 
 ### Apache 2.4
  
 Shipped `.htaccess` files protect `lib/`, `tools/`, configuration and source files, block PHP execution in upload/cache folders, restrict `assets/records/`, and send security headers. They require `AllowOverride All`.
  
 ```sh
-a2enmod rewrite headers ssl proxy_fcgi setenvif && a2enconf php8.3-fpm   # match your installed PHP version; ssl only for HTTPS
-cp docs/server/apache-subjectsplus.conf /etc/apache2/sites-available/subjectsplus.conf   # edit ServerName, DocumentRoot, and paths
+a2enmod rewrite headers ssl proxy_fcgi setenvif && a2enconf php$PHPV-fpm   # ssl only for HTTPS
+cp docs/server/apache-subjectsplus.conf /etc/apache2/sites-available/subjectsplus.conf   # edit ServerName, DocumentRoot, paths, and PHP socket
 a2dissite 000-default   # otherwise requests by IP go to the default site
 a2ensite subjectsplus && apachectl configtest && systemctl reload apache2
 ```
  
-**HTTP-only / sub-folder example** (such as `http://localhost/sp/` for testing or an internal network):
+**HTTP-only / sub-folder example** (such as `http://172.17.45.71/sp/` for testing or an internal network):
  
 ```apache
 <VirtualHost *:80>
     ServerName localhost
-    ServerAlias 127.0.0.1
+    ServerAlias 172.17.45.71
     DocumentRoot /var/www/html
     Alias /sp /var/www/sp
  
@@ -68,7 +79,7 @@ a2ensite subjectsplus && apachectl configtest && systemctl reload apache2
     </Directory>
  
     <FilesMatch "\.php$">
-        SetHandler "proxy:unix:/run/php/php8.3-fpm.sock|fcgi://localhost"
+        SetHandler "proxy:unix:/run/php/php-fpm.sock|fcgi://localhost"
     </FilesMatch>
  
     ErrorLog  ${APACHE_LOG_DIR}/subjectsplus-error.log
@@ -90,9 +101,11 @@ ln -s /etc/nginx/sites-available/subjectsplus /etc/nginx/sites-enabled/
 nginx -t && systemctl reload nginx
 ```
  
-For sub-folder installs (such as `/sp/`): on Apache, add `Alias /sp /var/www/sp` (see example above) and set `RewriteBase /sp/` in `subjects/.htaccess`; on Nginx, prefix every `location` path with the sub-folder.
+For sub-folder installs (such as `/sp/`): on Apache, add `Alias /sp /var/www/sp` (see example above) and in `subjects/.htaccess` set `RewriteBase /sp/subjects/` and `ErrorDocument 404 /sp/subjects/blank-404.php`; on Nginx, prefix every `location` path with the sub-folder.
  
 ### Recommended PHP Settings
+ 
+With PHP-FPM, set these in `/etc/php/$PHPV/fpm/php.ini`, then run `systemctl restart php$PHPV-fpm`.
  
 ```ini
 display_errors = Off
@@ -124,12 +137,13 @@ date.timezone = UTC            ; set to your server and database time zone, e.g.
  
 ## 3. Open the Site & Obtain the Install Code
  
-1. Open `https://your-server/` (or `/control/`; for a sub-folder install, `http://your-server/sp/`). A fresh installation launches the installer wizard automatically.
+1. Open `https://your-server/` (or `/control/installer/`; for a sub-folder install, `http://your-server/sp/`). A fresh installation launches the installer wizard automatically.
 2. On the first screen, enter a **one-time install code** so unauthorized visitors cannot run setup against a database:
    * If `control/includes/` is writable, **the wizard generates** `control/includes/install-code.php` and displays its path—open the file and copy the code between the quotes.
-   * Or run (as root, since `control/includes/` is root-owned):
+   * Or run (as root, since `control/includes/` is root-owned), then let the web server read the file:
 ```sh
 sudo php tools/install-code.php
+sudo chown www-data control/includes/install-code.php
 ```
  
    *(On WampServer: `C:\wamp64\bin\php\php8.x\php.exe tools\install-code.php`)*
@@ -139,6 +153,15 @@ sudo php tools/install-code.php
 ```
  
    * For container deployments, set the `SP_INSTALL_CODE` environment variable.
+### Troubleshooting
+ 
+| Symptom | Cause | Fix |
+| :--- | :--- | :--- |
+| *404 Not Found* | Request served by Apache's default site, or wrong URL | `a2dissite 000-default`; check `apache2ctl -S`; for sub-folder installs use `/sp/` |
+| *503 Service Unavailable* | PHP-FPM not installed or not running | Install/start PHP-FPM; socket in `SetHandler` must match `ls /run/php/` |
+| `Could not write …/install-code.php (permissions?)` | `control/includes/` is root-owned | Run as root, then `chown www-data control/includes/install-code.php` |
+| Login loops back to the login page | `session.cookie_secure = On` on a plain-HTTP site | Set it `Off` in the FPM `php.ini` and restart PHP-FPM |
+ 
 ---
  
 ## 4. Wizard Steps & Database Setup
