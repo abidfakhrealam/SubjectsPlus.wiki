@@ -42,7 +42,7 @@ a2dissite 000-default   # otherwise requests by IP go to the default site
 a2ensite subjectsplus && apachectl configtest && systemctl reload apache2
 ```
  
-**HTTP-only / sub-folder example** (such as `http://172.17.45.71/sp/` for testing or an internal network):
+**HTTP-only / sub-folder example** (such as `http://localhost/sp/` for testing or an internal network):
  
 ```apache
 <VirtualHost *:80>
