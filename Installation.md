@@ -36,10 +36,47 @@ SubjectsPlus must not let browsers download its source code, configuration, or r
 Shipped `.htaccess` files protect `lib/`, `tools/`, configuration and source files, block PHP execution in upload/cache folders, restrict `assets/records/`, and send security headers. They require `AllowOverride All`.
  
 ```sh
-a2enmod rewrite headers proxy_fcgi setenvif && a2enconf php8.3-fpm   # match your installed PHP version
+a2enmod rewrite headers ssl proxy_fcgi setenvif && a2enconf php8.3-fpm   # match your installed PHP version; ssl only for HTTPS
 cp docs/server/apache-subjectsplus.conf /etc/apache2/sites-available/subjectsplus.conf   # edit ServerName, DocumentRoot, and paths
+a2dissite 000-default   # otherwise requests by IP go to the default site
 a2ensite subjectsplus && apachectl configtest && systemctl reload apache2
 ```
+ 
+**HTTP-only / sub-folder example** (such as `http://172.17.45.71/sp/` for testing or an internal network):
+ 
+```apache
+<VirtualHost *:80>
+    ServerName localhost
+    ServerAlias 172.17.45.71
+    DocumentRoot /var/www/html
+    Alias /sp /var/www/sp
+ 
+    <Directory /var/www/sp>
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+ 
+    <DirectoryMatch "^/var/www/sp/(lib|tools|build|tests|docs|assets/records|control/lti_controller)/">
+        Require all denied
+    </DirectoryMatch>
+ 
+    <Directory /var/www/sp/assets/users>
+        <FilesMatch "\.(php\d?|phtml|phar|pht|cgi|pl|py|sh)$">
+            Require all denied
+        </FilesMatch>
+    </Directory>
+ 
+    <FilesMatch "\.php$">
+        SetHandler "proxy:unix:/run/php/php8.3-fpm.sock|fcgi://localhost"
+    </FilesMatch>
+ 
+    ErrorLog  ${APACHE_LOG_DIR}/subjectsplus-error.log
+    CustomLog ${APACHE_LOG_DIR}/subjectsplus-access.log combined
+</VirtualHost>
+```
+ 
+Over plain HTTP, set `session.cookie_secure = Off` and leave *Always use HTTPS* unchecked in the wizard, or login will fail.
  
 For pretty guide URLs (such as `/subjects/biology`): copy `subjects/.htaccess-default` to `subjects/.htaccess`, uncomment the rewrite rules, set `RewriteBase`, and enable *mod_rewrite* in **Admin → Config Site**.
  
@@ -53,7 +90,7 @@ ln -s /etc/nginx/sites-available/subjectsplus /etc/nginx/sites-enabled/
 nginx -t && systemctl reload nginx
 ```
  
-For sub-folder installs (such as `/sp/`): Apache typically needs no path prefix change; on Nginx, prefix every `location` path with the sub-folder.
+For sub-folder installs (such as `/sp/`): on Apache, add `Alias /sp /var/www/sp` (see example above) and set `RewriteBase /sp/` in `subjects/.htaccess`; on Nginx, prefix every `location` path with the sub-folder.
  
 ### Recommended PHP Settings
  
@@ -66,7 +103,7 @@ post_max_size = 24M
 max_execution_time = 120
 session.cookie_httponly = On
 session.use_strict_mode = On
-session.cookie_secure = On     ; HTTPS-only sites
+session.cookie_secure = On     ; HTTPS sites only — set Off if served over plain HTTP
 date.timezone = UTC            ; set to your server and database time zone, e.g. Asia/Kolkata
 ```
  
@@ -87,7 +124,7 @@ date.timezone = UTC            ; set to your server and database time zone, e.g.
  
 ## 3. Open the Site & Obtain the Install Code
  
-1. Open `https://your-server/` (or `/control/`). A fresh installation launches the installer wizard automatically.
+1. Open `https://your-server/` (or `/control/`; for a sub-folder install, `http://your-server/sp/`). A fresh installation launches the installer wizard automatically.
 2. On the first screen, enter a **one-time install code** so unauthorized visitors cannot run setup against a database:
    * If `control/includes/` is writable, **the wizard generates** `control/includes/install-code.php` and displays its path—open the file and copy the code between the quotes.
    * Or run (as root, since `control/includes/` is root-owned):
