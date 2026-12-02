@@ -5,7 +5,7 @@ for you, lets you choose the administrator password and switches itself off for 
 
 ## 1. Get and check the files
 
-Download `SubjectsPlus-<version>-stable.zip` (or `.tar.gz`) and `SHA256SUMS.txt` from [Releases](https://github.com/abidfakhrealam/SubjectsPlus/releases).
+Download `SubjectsPlus-<version>-stable.zip` (or `.tar.gz`) from [Releases](https://github.com/abidfakhrealam/SubjectsPlus/releases).
 
 ```sh
 unzip SubjectsPlus-4.7.1-stable.zip -d /var/www
