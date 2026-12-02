@@ -13,7 +13,7 @@ MariaDB 10.11+ in strict SQL mode, behind Apache 2.4 or Nginx, with a guided ins
 
 | I want to… | Read |
 |---|---|
-| Install SubjectsPlus on a new server | [Installation](Installation) → [Web Server Setup](Web-Server-Setup) |
+| Install SubjectsPlus on a new server | [Installation](Installation)
 | Upgrade an existing site | [Upgrading](Upgrading) |
 | Understand the admin area | [Administration](Administration) |
 | Build research guides | [Guides](Guides) |
