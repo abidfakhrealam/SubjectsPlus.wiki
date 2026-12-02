@@ -34,7 +34,9 @@ SubjectsPlus v4.7.1 is tested and verified across Linux (Ubuntu 24.04 LTS, Debia
   * `zip` — packaging exports and backups
   * `intl` — locale-aware string sorting and formatting
 
-### Quick Install on Ubuntu / Debian
+### Quick Install on Ubuntu / Debian (LAMP)
 ```bash
 sudo apt update
 sudo apt install -y php php-mysql php-mbstring php-xml php-curl php-gd php-zip php-intl
+sudo apt install -y mariadb-server mariadb-client
+sudo mysql_secure_installation
