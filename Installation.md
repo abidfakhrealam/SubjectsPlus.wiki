@@ -18,7 +18,7 @@ unzip SubjectsPlus-4.7.1-stable.zip -d /var/www
  
 mv /var/www/SubjectsPlus-4.7.1-stable /var/www/sp
 cd /var/www/sp
-chown -R root:root .
+sudo chown -R www-data:www-data .
 chown -R www-data:www-data assets/cache assets/users assets/records assets/images
 chmod -R 775 assets/cache assets/users assets/records assets/images
 ```
