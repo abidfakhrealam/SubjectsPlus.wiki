@@ -16,8 +16,8 @@ unzip SubjectsPlus-4.7.1-stable.zip -d /var/www
 # wget https://github.com/abidfakhrealam/SubjectsPlus/releases/download/v4.7.1/SubjectsPlus-4.7.1-stable.tar.gz
 # tar -xzf SubjectsPlus-4.7.1-stable.tar.gz -C /var/www
  
-mv /var/www/SubjectsPlus-4.7.1-stable /var/www/subjectsplus
-cd /var/www/subjectsplus
+mv /var/www/SubjectsPlus-4.7.1-stable /var/www/sp
+cd /var/www/sp
 chown -R root:root .
 chown -R www-data:www-data assets/cache assets/users assets/records assets/images
 chmod -R 775 assets/cache assets/users assets/records assets/images
