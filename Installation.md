@@ -82,3 +82,23 @@ DOAJ / PubMed / Google Scholar on the A–Z list and an FAQ — edit or delete t
 **Secrets outside `config.php`** (optional): `SP_DB_HOST`, `SP_DB_PORT`, `SP_DB_NAME`, `SP_DB_USER`,
 `SP_DB_PASSWORD`, `SP_SALT`, `SP_ENCRYPTION_KEY`, `SP_API_KEY`, `SP_SMTP_PASSWORD` from environment variables or a
 `.env` file outside the web root (`SP_ENV_FILE` to choose its location).
+
+
+## 4. Filesystem & Directory Permissions
+
+The web server user (`www-data` on Ubuntu/Debian) requires write access to the following paths during setup and daily operation:
+
+| Path | Purpose | Required Permission |
+| :--- | :--- | :--- |
+| `control/includes/` | Writing `config.php` during installation | Writable during setup (`0775`) |
+| `assets/images/` | Guide images, banners, and uploaded media | Writable (`0775`) |
+| `assets/users/` | Staff profile photos and user directories | Writable (`0775`) |
+
+> **Post-Installation Security:** Once the web installer completes, restrict `control/includes/config.php` to read-only (`chmod 0640 control/includes/config.php`) and remove or restrict web access to `control/installer/`.
+
+---
+
+## 5. Optional Services & CLI Tools
+
+- **Outbound Mail (SMTP / Sendmail):** Required for password recovery emails and administrative notifications.
+- **Git & Composer:** Recommended if deploying directly from the [`abidfakhrealam/SubjectsPlus`](https://github.com/abidfakhrealam/SubjectsPlus) repository or managing PHP dependencies via CLI.
