@@ -1,5 +1,5 @@
 ### Documentation
 * [[Home]]
-* [[System Requirements & Prerequisites (SubjectsPlus v4.7.1)]]
+* [[System Requirements & Prerequisites]]
 * [[Installation Guide]]
 * [[Upgrading to v4.7.1]]
