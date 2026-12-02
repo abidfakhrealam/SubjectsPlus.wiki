@@ -6,9 +6,13 @@ Installation runs in the browser through the **installer wizard**. It checks the
 
 ## 1. Get the Files
 
-Download `SubjectsPlus-<version>-stable.zip` (or `.tar.gz`) from [Releases](https://github.com/abidfakhrealam/SubjectsPlus/releases).
+Download `SubjectsPlus-<version>-stable.zip` (or `.tar.gz`) from [Releases](https://github.com/abidfakhrealam/SubjectsPlus/releases) using `wget`:
 
 ```sh
+wget [https://github.com/abidfakhrealam/SubjectsPlus/releases/download/v4.7.1/SubjectsPlus-4.7.1-stable.zip](https://github.com/abidfakhrealam/SubjectsPlus/releases/download/v4.7.1/SubjectsPlus-4.7.1-stable.zip)
+# Or download the .tar.gz archive instead:
+# wget [https://github.com/abidfakhrealam/SubjectsPlus/releases/download/v4.7.1/SubjectsPlus-4.7.1-stable.tar.gz](https://github.com/abidfakhrealam/SubjectsPlus/releases/download/v4.7.1/SubjectsPlus-4.7.1-stable.tar.gz)
+
 unzip SubjectsPlus-4.7.1-stable.zip -d /var/www
 mv /var/www/SubjectsPlus-4.7.1-stable /var/www/subjectsplus
 cd /var/www/subjectsplus
