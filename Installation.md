@@ -8,8 +8,6 @@ for you, lets you choose the administrator password and switches itself off for 
 Download `SubjectsPlus-<version>-stable.zip` (or `.tar.gz`) and `SHA256SUMS.txt` from [Releases](https://github.com/abidfakhrealam/SubjectsPlus/releases).
 
 ```sh
-sha256sum -c SHA256SUMS.txt                                                  # checksum
-gh attestation verify SubjectsPlus-4.7.1-stable.zip --repo abidfakhrealam/SubjectsPlus   # built by the release workflow
 unzip SubjectsPlus-4.7.1-stable.zip -d /var/www
 mv /var/www/SubjectsPlus-4.7.1-stable /var/www/subjectsplus
 cd /var/www/subjectsplus
