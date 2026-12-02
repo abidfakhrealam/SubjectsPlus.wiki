@@ -1,4 +1,4 @@
-# Installation & Web Server Setup (SubjectsPlus v4.7.1)
+# Installation & Web Server Setup
  
 Installation runs in the browser through the **installer wizard**. It checks the server, can create the database for you, lets you choose the administrator password, and switches itself off for good once finished.
  
