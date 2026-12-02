@@ -1,5 +1,5 @@
 ### Documentation
 * [[Home]]
-* [[System Requirements & Prerequisites]]
+* [[System Requirements and Prerequisites]]
 * [[Installation]]
 * [[Upgrading]]
