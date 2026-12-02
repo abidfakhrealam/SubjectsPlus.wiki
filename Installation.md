@@ -47,7 +47,7 @@ a2ensite subjectsplus && apachectl configtest && systemctl reload apache2
 ```apache
 <VirtualHost *:80>
     ServerName localhost
-    ServerAlias 172.17.45.71
+    ServerAlias 127.0.0.1
     DocumentRoot /var/www/html
     Alias /sp /var/www/sp
  
