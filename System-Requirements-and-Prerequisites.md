@@ -1,4 +1,4 @@
-# System Requirements & Prerequisites (SubjectsPlus v4.7.1)
+# System Requirements & Prerequisites
 
 Before installing or upgrading to **SubjectsPlus v4.7.1**, ensure your server environment meets the following software, extension, and permission requirements.
 
@@ -38,7 +38,7 @@ SubjectsPlus v4.7.1 is tested and verified across Linux (Ubuntu 24.04 LTS, Debia
 
 ```bash
 sudo apt update
-sudo apt install -y php php-mysql php-mbstring php-xml php-curl php-gd php-zip php-intl
+sudo apt install -y php php-mysql php-mbstring php-xml php-curl php-gd php-zip php-intl unzip
 sudo apt install -y mariadb-server mariadb-client
 sudo mysql_secure_installation
 ```
